@@ -27,7 +27,10 @@ dev = [
 policy = "policy_engine.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["policy_engine", "schema"]
+packages = ["policy_engine"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"policy_engine/schema" = "policy_engine/schema"
 
 [tool.ruff]
 line-length = 99

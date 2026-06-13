@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://policy-engine/schema/plan.schema.json",
+  "title": "PolicyPlan",
+  "description": "A subscription plan definition within a policy artifact. The entitlements block accepts any key-value pairs; store-specific fields and constraints are added via schema/entitlements-extension.json in the store repository.",
+  "type": "object",
+  "required": [
+    "slug",
+    "version",
+    "effective_from",
+    "name",
+    "entitlements",
+    "pricing",
+    "is_active",
+    "is_legacy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Machine-readable identifier. Must match the source file name (without .yaml). Never changes."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Incremented by 1 on every change to this plan file."
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO 8601 date (YYYY-MM-DD). The backend applies this plan definition starting from this date."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable plan name displayed to users."
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Longer plan description displayed in pricing UI."
+    },
+    "entitlements": {
+      "type": "object",
+      "description": "Store-defined entitlements. Fields and constraints are provided by schema/entitlements-extension.json in the store repository. Any key whose value is a number, boolean, string, or null is accepted by the base schema.",
+      "additionalProperties": {
+        "type": ["number", "integer", "boolean", "string", "null"]
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["currency", "options"],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[a-z]{3}$",
+          "description": "ISO 4217 currency code in lowercase (e.g. eur, usd)."
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["interval", "price_cents", "is_active"],
+            "additionalProperties": false,
+            "properties": {
+              "interval": {
+                "type": "string",
+                "enum": ["month", "year"],
+                "description": "Billing interval."
+              },
+              "price_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Price in the smallest currency unit (e.g. euro cents)."
+              },
+              "is_active": {
+                "type": "boolean",
+                "description": "Whether this billing interval is currently offered."
+              }
+            }
+          }
+        }
+      }
+    },
+    "trial_period_days": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Free trial length in days. null or 0 means no trial."
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Whether new subscriptions can be created on this plan."
+    },
+    "is_legacy": {
+      "type": "boolean",
+      "description": "True for grandfathered plans no longer sold. is_active must be false when is_legacy is true."
+    }
+  }
+}
