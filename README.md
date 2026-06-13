@@ -1,6 +1,10 @@
 # policy-engine
 
-Store-agnostic subscription policy validation, compilation, and publishing via GitLab CI.
+**Manage subscription plan policies as code.**
+
+Define plans, discounts, and entitlements in YAML. Validate them through a 10-stage pipeline — structural, semantic, versioning, and backend dry-run checks. Compile a deterministic, GPG-auditable artifact and publish it to your store backend with a single `policy publish` command.
+
+Works with any online store domain. Entitlement vocabulary is fully store-defined via a JSON Schema extension file.
 
 `policy-engine` is the framework layer used by each store's `store-policy` repository. It provides the `policy` CLI and a set of validators, a deterministic artifact compiler, and GPG commit-trust verification. Store-specific business rules (plan entitlements, prices, discounts) live entirely in the store repository — not here.
 
@@ -41,10 +45,10 @@ policy [--repo-root DIR] <command>
 Commands:
   validate integrity     Stage 2: file/slug cross-reference integrity
   validate schema        Stage 3: JSON Schema + entitlements extension
-  validate contracts     Stage 3b: optional contracts schema sync
-  validate semantic      Stage 4: domain-agnostic business rules
-  validate version       Stage 6: monotonic version numbers vs origin/main
-  validate all           Stages 2–6 in sequence
+  validate contracts     Stage 4: optional contracts schema sync
+  validate semantic      Stage 5: domain-agnostic business rules
+  validate version       Stage 7: monotonic version numbers vs origin/main
+  validate all           Stages 2–7 in sequence
 
   compile [-o FILE]      Build canonical policy artifact + policy_hash
   gpg-check [--ref REF]  Verify HEAD commit GPG signature

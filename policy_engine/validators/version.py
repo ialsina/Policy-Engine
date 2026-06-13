@@ -1,5 +1,5 @@
 """
-Stage 6 — Version Consistency Validation.
+Stage 7 — Version Consistency Validation.
 
 Compares the current working-tree policy files against a base ref (default:
 origin/main) and enforces:

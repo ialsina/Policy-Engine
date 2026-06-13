@@ -1,5 +1,5 @@
 """
-Stage 3b — Contracts Schema Validation (optional).
+Stage 4 — Contracts Schema Validation (optional).
 
 When a store configures a contracts repository (via store.yaml or the
 --contracts-dir flag), this validator:

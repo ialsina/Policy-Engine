@@ -5,11 +5,11 @@ Usage
 -----
 policy validate integrity            Stage 2: file/slug integrity
 policy validate schema               Stage 3: JSON schema
-policy validate contracts            Stage 3b: contracts schema sync (optional)
-policy validate semantic             Stage 4: business rules
-policy validate version [--base-ref] Stage 6: version monotonicity
-policy validate all                  Stages 2-6 (except compile & GPG)
-policy compile [-o FILE]             Stage 5: build canonical artifact
+policy validate contracts            Stage 4: contracts schema sync (optional)
+policy validate semantic             Stage 5: business rules
+policy validate version [--base-ref] Stage 7: version monotonicity
+policy validate all                  Stages 2-7 (except compile & GPG)
+policy compile [-o FILE]             Stage 6: build canonical artifact
 policy gpg-check [--ref HEAD]        Stage 1: GPG commit trust
 policy dry-run   --artifact FILE --backend-url URL --token TOKEN
 policy publish   --artifact FILE --backend-url URL --token TOKEN
@@ -319,7 +319,7 @@ def build_parser() -> argparse.ArgumentParser:
     val_sub.add_parser("schema", help="Stage 3: JSON schema + entitlements extension")
     contracts_p = val_sub.add_parser(
         "contracts",
-        help="Stage 3b: optional contracts schema sync and artifact validation",
+        help="Stage 4: optional contracts schema sync and artifact validation",
     )
     contracts_p.add_argument(
         "--contracts-dir",
@@ -333,8 +333,8 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="FILE",
         help="Also validate a compiled artifact against artifact.schema.json",
     )
-    val_sub.add_parser("semantic", help="Stage 4: business rules")
-    ver_p = val_sub.add_parser("version", help="Stage 6: version monotonicity")
+    val_sub.add_parser("semantic", help="Stage 5: business rules")
+    ver_p = val_sub.add_parser("version", help="Stage 7: version monotonicity")
     ver_p.add_argument(
         "--base-ref",
         default=None,
@@ -344,7 +344,7 @@ def build_parser() -> argparse.ArgumentParser:
     val_sub.add_parser("all", help="Run stages 2–6 in sequence")
 
     # ── compile ───────────────────────────────────────────────────────────────
-    compile_p = sub.add_parser("compile", help="Stage 5: build canonical artifact")
+    compile_p = sub.add_parser("compile", help="Stage 6: build canonical artifact")
     compile_p.add_argument(
         "-o",
         "--output",
@@ -365,7 +365,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--backend-url", required=True, metavar="URL")
         p.add_argument("--token", required=True, metavar="TOKEN")
 
-    dr_p = sub.add_parser("dry-run", help="Stage 7: backend dry-run")
+    dr_p = sub.add_parser("dry-run", help="Stage 8: backend dry-run")
     _add_backend_args(dr_p)
 
     pub_p = sub.add_parser("publish", help="Publish policy to backend")

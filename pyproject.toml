@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "policy-engine"
 version = "0.1.0"
-description = "Store-agnostic subscription policy validation, compilation, and publishing."
+description = "Framework for managing subscription plan policies as code: validate entitlements and pricing, compile a signed artifact, and publish to any store backend via GitLab CI."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

@@ -1,5 +1,5 @@
 """
-Stage 4 — Semantic (Business Rule) Validation.
+Stage 5 — Semantic (Business Rule) Validation.
 
 Checks that go beyond JSON schema — they encode business invariants that
 cannot be expressed as structural constraints:
