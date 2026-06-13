@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://protocol-contracts.musibuc.com/policy/policy-manifest.schema.json",
+  "title": "PolicyManifest",
+  "description": "The policy manifest declaring the active set of plans and discounts and global policy settings.",
+  "type": "object",
+  "required": [
+    "format_version",
+    "effective_from",
+    "policy",
+    "active_plans",
+    "active_discounts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format_version": {
+      "type": "string",
+      "description": "Semver of the policy schema format. Must match the policy repo VERSION file."
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date",
+      "description": "Date from which this manifest configuration takes effect."
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "default_currency",
+        "trial_period_days",
+        "grace_period_days",
+        "cancellation_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "default_currency": {
+          "type": "string",
+          "pattern": "^[a-z]{3}$",
+          "description": "ISO 4217 currency code in lowercase."
+        },
+        "trial_period_days": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Global default trial period in days."
+        },
+        "grace_period_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Days after a failed payment before the subscription is suspended."
+        },
+        "cancellation_policy": {
+          "type": "string",
+          "enum": ["immediate", "end_of_period"],
+          "description": "When cancellation takes effect."
+        }
+      }
+    },
+    "active_plans": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Slugs of plans currently available for new subscriptions."
+    },
+    "active_discounts": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Slugs of currently active discounts."
+    }
+  }
+}

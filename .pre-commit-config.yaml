@@ -1,0 +1,64 @@
+---
+# Pre-commit hook configuration for the policy repository.
+#
+# Install
+# -------
+#   pip install pre-commit
+#   pre-commit install          # installs the git hook
+#   pre-commit install --hook-type commit-msg   # optional: commit message lint
+#
+# Run manually against all files
+# --------------------------------
+#   pre-commit run --all-files
+#
+# Update hook versions
+# --------------------
+#   pre-commit autoupdate
+
+repos:
+
+  # ── General file hygiene ──────────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=100]
+
+      # Validate YAML syntax.  --unsafe enables merge-key support (<<:) which
+      # is used in .gitlab-ci.yml.
+      - id: check-yaml
+        args: [--unsafe]
+
+      # Validate JSON schema files.
+      - id: check-json
+        files: ^schema/.*\.json$
+
+      # Prevent accidentally committing debug credentials.
+      - id: detect-private-key
+
+  # ── YAML style (yamllint) ─────────────────────────────────────────────────
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.35.1
+    hooks:
+      - id: yamllint
+        args: [-c, .yamllint.yaml]
+        # Check all YAML files tracked by git.
+        types: [yaml]
+
+  # ── Python linting (ruff) ─────────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.9
+    hooks:
+      # Linter: applies safe auto-fixes where possible.
+      - id: ruff
+        args: [--fix]
+        types_or: [python, pyi]
+
+      # Formatter: enforces consistent code style.
+      - id: ruff-format
+        types_or: [python, pyi]

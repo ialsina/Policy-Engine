@@ -1,0 +1,48 @@
+---
+# yamllint configuration for the policy repository.
+#
+# Policy YAML files (plans/, discounts/, policy-manifest.yaml) are the primary
+# targets.  The GitLab CI file (.gitlab-ci.yml) is also checked; script blocks
+# can have longer lines so the line-length rule is set to warning only.
+
+extends: default
+
+rules:
+  # Our YAML files do not use document-start markers (---).
+  document-start: disable
+
+  # Long lines in CI script blocks are common; warn but don't fail.
+  line-length:
+    max: 120
+    level: warning
+
+  # Allow only lowercase 'true' / 'false'; forbid 'yes', 'no', 'on', 'off'.
+  truthy:
+    allowed-values: ["true", "false"]
+    check-keys: false
+
+  # Require exactly one space between '#' and comment text.
+  # Inline comments (e.g. "price_cents: 999  # €9.99 / month") need only
+  # one space before the '#', not two, so we relax that requirement.
+  comments:
+    min-spaces-from-content: 1
+
+  # Comment indentation inside script blocks varies; disable the check.
+  comments-indentation: false
+
+  # Allow empty lines inside block scalars (multi-line strings).
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 1
+
+  # Colons in script blocks (e.g. URLs) would false-positive if we enforce
+  # the default "require space after colon" for inline colons in strings.
+  # The default (require space after ':' as a key separator) is fine.
+  colons: enable
+
+  # Indentation: 2 spaces everywhere.
+  indentation:
+    spaces: 2
+    indent-sequences: true
+    check-multi-line-strings: false
